@@ -1,0 +1,27 @@
+{
+  "name": "nebula-core-v2",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev -w @nebula/web",
+    "dev:api": "npm run dev -w @nebula/api",
+    "build": "npm run build -w @nebula/web && npm run build -w @nebula/api",
+    "start": "npm run start -w @nebula/api",
+    "prisma:generate": "npm run prisma:generate -w @nebula/api",
+    "prisma:migrate": "npm run prisma:migrate -w @nebula/api"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "@headlessui/react": "^2.2.9",
+    "@heroicons/react": "^2.2.0",
+    "axios": "^1.13.2",
+    "framer-motion": "^12.23.24",
+    "zustand": "^5.0.8"
+  }
+}
